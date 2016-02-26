@@ -22,7 +22,7 @@ Handle.GET("/author", () => {
 });
 ```
 
-### Handlers and JSON
+### The JSON data format
 In Starcounter, JSON is a first-class citizen. As such, we provide built-in types that makes serving and accepting JSON
 simpler for the app developer.
 
@@ -37,7 +37,7 @@ With that, by defining this:
 }
 ```
 
-we can instantly enjoy this:
+you can instantly enjoy this:
 
 ```cs
 var a = new Author();
@@ -55,3 +55,6 @@ Console.WriteLine(a.ToJson());
 //  "Surname": "Samuelsson"
 //}
 ```
+
+### JSON in handlers
+Lorem ipsum.
