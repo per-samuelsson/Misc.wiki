@@ -42,4 +42,16 @@ we can instantly enjoy this:
 ```cs
 var a = new Author();
 Console.WriteLine(a.Name + " " + a.Surname);
+// Output: Per Samuelsson
+```
+
+and go from the instance back to the JSON text using this:
+
+```cs
+Console.WriteLine(a.ToJson());
+// Output:
+//{
+//  "Name": "Per",
+//  "Surname": "Samuelsson"
+//}
 ```
