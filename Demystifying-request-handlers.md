@@ -1,0 +1,45 @@
+### Background
+
+We are going through our central REST API's in an attempt to make them clearer for application developers to comprehend. Our ambition is to keep them simple and non-verbose, but tweak them to also be a little more transparent on what is going on under the surface.
+
+This post will describe the basics of handlers and glimpse on what we have in mind for the upcoming version.
+
+### Handler basics
+In Starcounter, applications typically communicate by defining code snippets collectively referred to as *handlers*.
+
+Handlers respond to requests for **resources**. The request include what **representation** are accepted, and preferred.
+The URI indicates the identify of the requested resource.
+
+Handlers return Response objects. In their native form, application developers define handlers that return response objects constructed explicitly:
+
+```cs
+Handle.GET("/author", () => {
+  return new Response() {
+    StatusCode = 200,
+    ContentType = "text/plain",
+    Body = "Per Samuelsson"    
+  };
+});
+```
+
+### Handlers and JSON
+In Starcounter, JSON is a first-class citizen. As such, we provide built-in types that makes serving and accepting JSON
+simpler for the app developer.
+
+Most notably, [TypedJSON](http://starcounter.io/guides/json/) allow you to define C# objects based on arbitrary JSON data, normally provided as a string. One variant of this allow *classes* to be defined by an example JSON. We call this, unsurprisingly, [JSON-by-example](http://starcounter.io/guides/json/json-by-example/).
+
+With that, by defining this:
+
+```json
+{
+  "Name": "Per",
+  "Surname": "Samuelsson"
+}
+```
+
+we can instantly enjoy this:
+
+```cs
+var a = new Author();
+Console.WriteLine(a.Name + " " + a.Surname);
+```
