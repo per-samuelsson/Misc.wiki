@@ -56,5 +56,15 @@ Console.WriteLine(a.ToJson());
 //}
 ```
 
-### JSON in handlers
-Lorem ipsum.
+Underneath, the generated class derives from a built-in class, `Json`.
+
+```
+class Author : Json {
+  // ...
+}
+```
+
+Lets take a closer look to what that means in the context of handling requests.
+
+### JSON in request handlers
+In the introduction, you learned that handlers return `Response` objects. You saw how to create a response and set its values explicitly.
