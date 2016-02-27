@@ -1,6 +1,6 @@
 ### Background
 
-We are going through our central REST API's in an attempt to make them clearer for application developers to comprehend. Our ambition is to keep them simple and non-verbose, but tweak them to also be a little more transparent on what is going on under the surface.
+We are going through our central web API's in an attempt to make them clearer for application developers to comprehend. Our ambition is to keep them simple and non-verbose, but tweak them to also be a little more transparent on what is going on under the surface.
 
 This post will describe the basics of handlers and glimpse on what we have in mind for the upcoming version.
 
@@ -99,6 +99,6 @@ Handle.GET("/author", () => {
 Why approximately? Because there is another very important detour underneath, one we'll look at next.
 
 ### Returning resources, not representations
-In REST, there is a distinct separation between a *resource* and its *representation*. Early in this text, we concluded that handlers accept URIs that identify a resource and that the request indicate what representations are accepted.
+In [REST](https://en.wikipedia.org/wiki/Representational_state_transfer), there is a distinct separation between a *resource* and its *representation*. Early in this text, we concluded that handlers accept URIs that identify a resource and that the request indicate what representations are accepted.
 
 Above, you saw how to return JSON from a handler. But JSON is a data format, hence a representation? It is. 
