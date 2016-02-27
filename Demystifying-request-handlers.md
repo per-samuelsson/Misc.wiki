@@ -68,3 +68,32 @@ Lets take a closer look to what that means in the context of handling requests.
 
 ### JSON in request handlers
 In the introduction, you learned that handlers return `Response` objects. You saw how to create a response and set its values explicitly.
+
+Because we choose JSON as the dominant data exchange format in Starcounter, we've added convenience methods that allow you to return instances of Typed JSON. You'll often see handlers defined like this:
+
+```cs
+Handle.GET("/author", () => {
+  return new Author();
+});
+```
+
+Technically, it is enabled by a simple *implicit cast*, that allows any object of type `Json` to be cast to a `Response`, such as this:
+
+```cs
+Author a = new Author();
+Response r = a;
+```
+
+Hence, the above translate approximately to this:
+
+```cs
+Handle.GET("/author", () => {
+  return new Response() {
+    StatusCode = 200,
+    ContentType = "application/json",
+    Body = "{ Name: \"Per\", Surname: \"Samuelsson\"}"            
+  };
+});
+```
+
+Why approximately? Because there is another very important detour underneath, one we'll look at next.
