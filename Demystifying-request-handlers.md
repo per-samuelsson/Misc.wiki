@@ -125,7 +125,7 @@ Handle.GET("/author", () => {
 
 Simply put: any `Json` instance is a **resource** that can **represent itself** as `application/json`. 
 
-Certain kind of applications actually expose APIs supporting only that single data format. They would need nothing more, and could be designed using only the above features. Normally though, applications that wish to be good web citizen want to support at least a few more formats, and most notably `text/html`. How to support *multiple representations of a single resource* is up next.
+Certain kind of applications actually expose APIs supporting only that single data format. They would need nothing more, and could be designed using only the above features. Normally though, applications that wish to be good web citizen want to support at least a few more formats, and most notably `text/html`.
 
-### How to support more representations than one
+### Resources with multiple representations
 Lorem ipsum.
