@@ -122,3 +122,5 @@ Handle.GET("/author", () => {
   }
 });
 ```
+
+Simply put: any `Json` instance is a resource that can represent itself as `application/json`.
