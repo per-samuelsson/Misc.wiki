@@ -10,7 +10,7 @@ In Starcounter, applications typically communicate by defining code snippets col
 Handlers respond to requests for **resources**. The request include what **representation** are accepted, and preferred.
 The URI indicates the identify of the requested resource.
 
-Handlers return Response objects. In their native form, application developers define handlers that return response objects constructed explicitly:
+Handlers return `Response` objects. In their native form, application developers define handlers that return response objects constructed explicitly:
 
 ```cs
 Handle.GET("/author", () => {
@@ -97,3 +97,8 @@ Handle.GET("/author", () => {
 ```
 
 Why approximately? Because there is another very important detour underneath, one we'll look at next.
+
+### Returning resources, not representations
+In REST, there is a distinct separation between a *resource* and its *representation*. Early in this text, we concluded that handlers accept URIs that identify a resource and that the request indicate what representations are accepted.
+
+Above, you saw how to return JSON from a handler. But JSON is a data format, hence a representation? It is. 
