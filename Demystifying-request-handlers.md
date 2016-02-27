@@ -124,3 +124,7 @@ Handle.GET("/author", () => {
 ```
 
 Simply put: any `Json` instance is a resource that can represent itself as `application/json`.
+
+Some applications, such as certain kind of services, are designed to solely support a single data format, such as JSON. For those, Starcounter provide a simple, straightforward path, as should be evident by the above.
+
+Other applications are more complex than that, and ...
