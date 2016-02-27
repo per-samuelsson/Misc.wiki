@@ -99,6 +99,6 @@ Handle.GET("/author", () => {
 Why approximately? Because there is another very important detour underneath, one we'll look at next.
 
 ### Returning resources, not representations
-In [REST](https://en.wikipedia.org/wiki/Representational_state_transfer), there is a distinct separation between a *resource* and its *representation*. Early in this text, we concluded that handlers accept URIs that identify a resource and that the request indicate what representations are accepted.
+Early in this text, we concluded that handlers accept URIs that identify a resource and that the request indicate what representations are accepted. In [REST](https://en.wikipedia.org/wiki/Representational_state_transfer), there is a distinct separation between a *resource* and its *representation*.
 
-Above, you saw how to return JSON from a handler. But JSON is a data format, hence a representation? It is. 
+Still, you saw how to return JSON from a handler. And JSON is a data format, hence a representation? It is. How do we know the request accept that format, and what happens if it don't?
