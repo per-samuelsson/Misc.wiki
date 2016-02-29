@@ -201,7 +201,7 @@ In MVVM, a *view model* lives between a *view* and a *model*. In Starcounter,  w
 
 The basic pattern of this is very close to where we ended up in the last section, where you saw how an individual handler returned a typed JSON object, and a middleware MIME provider was registered to read a HTML URI from any JSON object, returning a corresponding HTML view. What we didn't show earlier is how we utilize this pattern as the foundation for a template-driven MVVM engine.
 
-Simply put, a *template engine* take some kind of **template**, combine that with some **data** and form it into a finished **result**. In this context, we use a HTML template, insert JSON data into it a return a webpage.
+Simply put, a *template engine* take some kind of **template**, combine that with some **data** and form it into a finished **result**. In this context, we use a **HTML** template, insert **JSON** data into it a return a **webpage**.
 
 `Author.html`
 ```html
@@ -216,6 +216,7 @@ Name: {{model.Name}}, Surname: {{model.Surname}}
 `Author.json`
 ```json
 {
+  "Html": "/author.html",
   "Name": "Per",
   "Surname": "Samuelsson"
 }
@@ -234,4 +235,4 @@ void Main() {
 }
 ```
 
-The focus here is to illustrate a suggested pattern, not to provide code that can run out of the box. Still, what was just presented is quite close to the code you'll see in our real-world sample apps.
+The focus here is to illustrate a pattern, not to provide code that can run out of the box. Still, what was just presented is very close to the code you'll see in our real-world sample apps.
