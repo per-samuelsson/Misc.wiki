@@ -255,9 +255,9 @@ The focus here is to illustrate a pattern, not to provide code that can run out 
 1. Client (e.g. browser) request `GET /author` with `text/html`
 2. Starcounter invoke user handler and get back `Json` instance.
 3. The `Json` instance can't render `text/html`. Starcounter turn to middleware for MIME providers.
-4. The `HtmlFromJsonProvider` read `Json.Html` property, referencing `/author.html`. It invokes `Self.GET("/author.html")`.
+4. The `HtmlFromJsonProvider` read `Json.Html` property, referencing `/author.html` and invoke an internal request using `Self.GET("/author.html")`.
 5. The built-in static file server respond with that file, and it's returned to the client.
 6. The client detect `{{model.Name}}`-like constructs. 
-7. Client, using small client logic, request `GET /author` with `application/json`
+7. Client (using small client logic) request `GET /author` with `application/json`
 8. Server return data from `Author.json`
 9. The resulting web page is rendered inserting JSON data into the template.
