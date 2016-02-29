@@ -186,7 +186,9 @@ void Main() {
 }
 ```
 
-Middleware in the form of MIME providers accept as their input an `IResource` that has failed to represent itself in the requested type. The role of the middleware provider is to *extend* that by returning the requested representation. The semantics of middleware MIME providers are *"when a resource can't provide HTML, let me try"*. 
+Middleware in the form of MIME providers accept as their input an `IResource` that has failed to represent itself in the requested type. The role of the middleware provider is to *extend* that by returning the requested representation. 
+
+The semantics of middleware MIME providers are *"when a resource can't provide a certain MIME type representation, let me take a look at it and give it a try"*. 
 
 In the above snippet, the implementation tries reading a "Html" property of the failing resource is a `Json` instance, and return that by doing a `Self.GET`, invoking a fellow handler that can respond to the requirement.
 
