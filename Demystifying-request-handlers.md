@@ -103,7 +103,7 @@ Early in this text, we concluded that handlers accept URIs that identify a resou
 
 Still, you saw how to return JSON from a handler. And JSON is a data format, hence a representation? It is. How do we know the request accept that format, and what happens if it don't?
 
-The answer is found by taking a closer look at the `Response` class. If you do, you'll see a property called `Resource`. The type is `IResource` and the idea is simple: any class that can act a `IResource` can be used to construct responses and is given the chance to return a representation of itself based on a requested MIME type.
+The answer is found by taking a closer look at the `Response` class. If you do, you'll see a property called `Resource`. The type is `IResource` and the idea is simple: any class that can act a `IResource` can be used to construct responses and is given the chance to return a representation of itself based on a requested [MIME type](https://en.wikipedia.org/wiki/Media_type).
 
 Going back to returning JSON directly from handlers. When you do this:
 
