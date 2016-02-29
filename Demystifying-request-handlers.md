@@ -186,11 +186,11 @@ void Main() {
 }
 ```
 
-Middleware in the form of MIME providers accept as their input an `IResource` that has failed to represent itself in the requested type. The role of the middleware provider is to *extend* that by returning the requested representation. 
+Middleware in the form of MIME providers accept as their input an `IResource` that has failed to represent itself in the requested type. The role of the middleware provider is to *extend* that resource by returning the requested representation.
 
-The semantics of middleware MIME providers are *"when a resource can't provide a certain MIME type representation, let me take a look at it and give it a try"*. 
+Hence, the semantics of middleware MIME providers are *"when a resource can't provide a certain MIME type representation, let me take a look at it and give it a try"*. 
 
-In the above snippet, the implementation tries reading a "Html" property of the failing resource is a `Json` instance, and return that by doing a `Self.GET`, invoking a fellow handler that can respond to the requirement.
+In the above snippet, the provider acts on the resource if it's of type `Json`. If so, it tries reading a "Html" property and take the value of that as a URI string, passing that URI to a `Self.GET` to invoke a fellow handler that can provide a byte stream of the HTML content.
 
 #### Starcounter and MVVM
 (Raw material) JSON view models + HTML using middleware
