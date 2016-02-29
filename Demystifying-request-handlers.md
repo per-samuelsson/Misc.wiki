@@ -164,7 +164,7 @@ class Resource : IResource {
 Based on the incoming request, the server will then pick the appropriate provider(s) to invoke and construct the response from the result.
 
 ### Multiple representations with middleware
-With *middleware*, applications can customize the request pipeline. In a fashion that resemble to the above inline version, developers can move provision of multiple representations into general code snippets that are invoked by the server when resources returned from handlers fail to provide a certain, requested MIME type.
+With *middleware*, applications can customize the request pipeline. Using it, developers can move provision of multiple representations into general code snippets that are invoked by the server when resources returned from handlers fail to provide a certain, requested MIME type.
 
 The `MimeProvider` class expose itself just like that.
 
@@ -206,9 +206,13 @@ Simply put, a *template engine* take some kind of **template**, combine that wit
 `Author.html`
 ```html
 <html>
-<head><title>Author</title></head>
+<head>
+  <link rel="import" href="/sys/starcounter.html">
+  <title>Author</title>
+</head>
 <body>
-Name: {{model.Name}}, Surname: {{model.Surname}}
+  Name: {{model.Name}},
+  Surname: {{model.Surname}}
 </body>
 </html>
 ```
@@ -236,3 +240,15 @@ void Main() {
 ```
 
 The focus here is to illustrate a pattern, not to provide code that can run out of the box. Still, what was just presented is very close to the code you'll see in our real-world sample apps.
+
+The `HtmlFromJsonProvider` middleware comes as part of Starcounter and, based on previous sections, you can probably guess what it's about. It's little more than this code, wrapped up in a class:
+
+```cs
+app.Use(MimeProvider.Html((res) => {
+  var json = res as Json;
+  if (json != null) {
+    return Self.GET<byte[]>(json["Html"]);
+  }
+  return null;
+});
+```
