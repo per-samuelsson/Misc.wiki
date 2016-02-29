@@ -188,7 +188,9 @@ void Main() {
 
 Middleware in the form of MIME providers accept as their input an `IResource` that has failed to represent itself in the requested type. The role of the middleware provider is to *extend* that resource by returning the requested representation.
 
-Hence, the semantics of middleware MIME providers are *"when a resource can't provide a certain MIME type representation, let me take a look at it and give it a try"*. 
+Hence, the semantics of middleware MIME providers are:
+
+> "When a resource can't provide a certain MIME type representation, let me take a look at it and give it a try".
 
 In the above snippet, the provider acts on the resource if it's of type `Json`. If so, it tries reading a "Html" property and take the value of that as a URI string, passing that URI to a `Self.GET` to invoke a fellow handler that can provide a byte stream of the HTML content.
 
@@ -199,5 +201,37 @@ In MVVM, a *view model* lives between a *view* and a *model*. In Starcounter,  w
 
 The basic pattern of this is very close to where we ended up in the last section, where you saw how an individual handler returned a typed JSON object, and a middleware MIME provider was registered to read a HTML URI from any JSON object, returning a corresponding HTML view. What we didn't show earlier is how we utilize this pattern as the foundation for a template-driven MVVM engine.
 
-Simply put, a *template engine* take some kind of template and combine it with some data to form a finished result. In this context, we use a HTML template and combine it with JSON data to form a webpage.
+Simply put, a *template engine* take some kind of **template**, combine that with some **data** and form it into a finished **result**. In this context, we use a HTML template, insert JSON data into it a return a webpage.
 
+`Author.html`
+```html
+<html>
+<head><title>Author</title></head>
+<body>
+Name: {{model.Name}}, Surname: {{model.Surname}}
+</body>
+</html>
+```
+
+`Author.json`
+```json
+{
+  "Name": "Per",
+  "Surname": "Samuelsson"
+}
+```
+
+`Program.cs`
+```cs
+void Main() {
+  var app = Application.Current;
+
+  app.Use(new HtmlFromJsonProvider());
+
+  Handle.GET("/author", () => {
+    return new Author();
+  });
+}
+```
+
+The focus here is to illustrate a suggested pattern, not to provide code that can run out of the box. Still, what was just presented is quite close to the code you'll see in our real-world sample apps.
