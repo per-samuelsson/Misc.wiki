@@ -148,21 +148,43 @@ Handle.GET("/author", () => {
 Taking a closer look at what goes on here, `Resource` expose as its central method `AsMime` and a few convenient-methods for the most common data types, like JSON:
 
 ```cs
-class Resource {
-  public byte[] AsMime(string mimeType, IResource provider) {
+class Resource : IResource {
+  public IResource AsMime(string mimeType, IResource provider) {
     return AsMime(mimeType, () => return resource.AsMimeType(mimeType));
   }
-  public byte[] AsMime(string mimeType, Func<byte[]> provider) {
-    return provider();
+  public IResource AsMime(string mimeType, Func<byte[]> provider) {
+    // ... store provider
   }
-  public byte[] Json(IResource provider) {
+  public IResource Json(IResource provider) {
     return AsMime("application/json", provider);    
   }
 }
 ```
 
+Based on the incoming request, the server will then pick the appropriate provider(s) to invoke and construct the response from the result.
+
 #### Multiple representations with middleware
-Lorem ipsum.
+With *middleware*, applications can customize the request pipeline. In a fashion that closely correspond to the above, developers can move provision of multiple representations into general code snippets that are invoked by the server when resources returned from handlers fail to provide a certain, requested MIME type.
+
+The `MimeProvider` class expose itself just like that.
+
+```cs
+void Main() {
+  var app = Application.Current;
+
+  app.Use(MimeProvider.Html((res) => {
+    var json = res as Json;
+    if (json != null) {
+      return Self.GET(json["Html"]);
+    }
+  });
+
+  Handle.GET("/author", () => {
+    return new Author();
+  });
+}
+```
+
 
 #### Starcounter and MVVM
 (Raw material) JSON view models + HTML using middleware
