@@ -164,7 +164,7 @@ class Resource : IResource {
 Based on the incoming request, the server will then pick the appropriate provider(s) to invoke and construct the response from the result.
 
 #### Multiple representations with middleware
-With *middleware*, applications can customize the request pipeline. In a fashion that closely correspond to the above, developers can move provision of multiple representations into general code snippets that are invoked by the server when resources returned from handlers fail to provide a certain, requested MIME type.
+With *middleware*, applications can customize the request pipeline. In a fashion that resemble to the above inline version, developers can move provision of multiple representations into general code snippets that are invoked by the server when resources returned from handlers fail to provide a certain, requested MIME type.
 
 The `MimeProvider` class expose itself just like that.
 
@@ -175,8 +175,9 @@ void Main() {
   app.Use(MimeProvider.Html((res) => {
     var json = res as Json;
     if (json != null) {
-      return Self.GET(json["Html"]);
+      return Self.GET<byte[]>(json["Html"]);
     }
+    return null;
   });
 
   Handle.GET("/author", () => {
@@ -185,6 +186,9 @@ void Main() {
 }
 ```
 
+Middleware in the form of MIME providers accept as their input an `IResource` that has failed to represent itself in the requested type. The role of the middleware provider is to *extend* that by returning the requested representation. The semantics of middleware MIME providers are *"when a resource can't provide HTML, let me try"*. 
+
+In the above snippet, the implementation tries reading a "Html" property of the failing resource is a `Json` instance, and return that by doing a `Self.GET`, invoking a fellow handler that can respond to the requirement.
 
 #### Starcounter and MVVM
 (Raw material) JSON view models + HTML using middleware
