@@ -192,5 +192,12 @@ Hence, the semantics of middleware MIME providers are *"when a resource can't pr
 
 In the above snippet, the provider acts on the resource if it's of type `Json`. If so, it tries reading a "Html" property and take the value of that as a URI string, passing that URI to a `Self.GET` to invoke a fellow handler that can provide a byte stream of the HTML content.
 
-### Starcounter and MVVM
-(Raw material) JSON view models + HTML using middleware
+### JSON view models, HTML views
+To wrap this text up, we'll take a look on a practical use case where all the above come together.
+
+In MVVM, a *view model* lives between a *view* and a *model*. In Starcounter,  we promote a simple yet powerful pattern to define HTML views, driven by an underlying view model, defined in JSON. The advantages of this approach are several, but out of scope for this text. You can read more about the details [here](http://starcounter.io/guides/web/server-side-view-models/).
+
+The basic pattern of this is very close to where we ended up in the last section, where you saw how an individual handler returned a typed JSON object, and a middleware MIME provider was registered to read a HTML URI from any JSON object, returning a corresponding HTML view. What we didn't show earlier is how we utilize this pattern as the foundation for a template-driven MVVM engine.
+
+Simply put, a *template engine* take some kind of template and combine it with some data to form a finished result. In this context, we use a HTML template and combine it with JSON data to form a webpage.
+
