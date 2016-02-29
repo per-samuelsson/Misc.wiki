@@ -250,7 +250,9 @@ app.Use(MimeProvider.Html((res) => {
 });
 ```
 
-The focus here is to illustrate a pattern, not to provide code that can run out of the box. Still, what was just presented is very close to the code you'll see in our real-world sample apps. Let's summarize it step-by-step to get the feeling of how it all fit together.
+The focus here is to illustrate a pattern, not to provide code that can run out of the box. Still, what was just presented is very close to the code you'll see in our real-world sample apps. 
+
+Let's finally summarize this last section in a step-by-step to get the feeling of how it all fit together.
 
 1. Client (e.g. browser) request `GET /author` with `text/html`
 2. Starcounter invoke user handler and get back `Json` instance.
@@ -261,3 +263,6 @@ The focus here is to illustrate a pattern, not to provide code that can run out 
 7. Client (using small client logic) request `GET /author` with `application/json`
 8. Server return data from `Author.json`
 9. The resulting web page is rendered inserting JSON data into the template.
+
+### What's next?
+To get deeper into how Starcounter application development works, please head over to our [developer web site](http://starcounter.io/), where there are [guides](http://starcounter.io/guides/) for specific topics, [tutorials](http://starcounter.io/tutorials/) and a lot more!
