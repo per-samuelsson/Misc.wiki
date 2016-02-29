@@ -1,3 +1,15 @@
+### Table of content
+* Background
+* Handler basics
+* The JSON data format
+* JSON in request handlers
+* Returning resources, not representations
+* Resources with multiple representations
+* Multiple representations using the Resource class
+* Multiple representations with middleware
+* JSON view models, HTML views
+* What's next?
+
 ### Background
 
 We are going through our central web API's in an attempt to make them clearer for application developers to comprehend. Our ambition is to keep them simple and non-verbose, but tweak them to also be a little more transparent on what is going on under the surface.
