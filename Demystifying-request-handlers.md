@@ -128,4 +128,41 @@ Simply put: any `Json` instance is a **resource** that can **represent itself** 
 Certain kind of applications actually expose APIs supporting only that single data format. They would need nothing more, and could be designed using only the above features. Normally though, applications that wish to be good web citizen want to support at least a few more formats, and most notably `text/html`.
 
 ### Resources with multiple representations
+Let us expose the "author" resource in an additional web format: HTML. We'll keep it to just two different representations in this text, but it should be fairly easy to see how to extend that, supporting as many representations as the application require.
+
+To support multiple representations, two alternatives exist: *inline*, normally using the `Resource` class, or by using *middleware*.
+
+### Multiple representations using the Resource class
+The recommended pattern to define handlers that return multiple representations *inline* is by using the `Resource` class. At its core, it allows the developer to support a set of representations by mapping each MIME type to *providers*.
+
+```cs
+Handle.GET("/author", () => {
+  var json = new Author();
+  var html = "<b>Per</b><br/><div>Samuelsson</div>";
+
+  var r = new Resource();
+  return r.Json(json).Html(() => return UTF8.GetBytes(html));
+});
+```
+
+Taking a closer look at what goes on here, `Resource` expose as its central method `AsMime` and a few convenient-methods for the most common data types, like JSON:
+
+```cs
+class Resource {
+  public byte[] AsMime(string mimeType, IResource provider) {
+    return AsMime(mimeType, () => return resource.AsMimeType(mimeType));
+  }
+  public byte[] AsMime(string mimeType, Func<byte[]> provider) {
+    return provider();
+  }
+  public byte[] Json(IResource provider) {
+    return AsMime("application/json", provider);    
+  }
+}
+```
+
+#### Multiple representations with middleware
 Lorem ipsum.
+
+#### Starcounter and MVVM
+(Raw material) JSON view models + HTML using middleware
