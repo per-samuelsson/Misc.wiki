@@ -163,7 +163,7 @@ class Resource : IResource {
 
 Based on the incoming request, the server will then pick the appropriate provider(s) to invoke and construct the response from the result.
 
-#### Multiple representations with middleware
+### Multiple representations with middleware
 With *middleware*, applications can customize the request pipeline. In a fashion that resemble to the above inline version, developers can move provision of multiple representations into general code snippets that are invoked by the server when resources returned from handlers fail to provide a certain, requested MIME type.
 
 The `MimeProvider` class expose itself just like that.
@@ -192,5 +192,5 @@ Hence, the semantics of middleware MIME providers are *"when a resource can't pr
 
 In the above snippet, the provider acts on the resource if it's of type `Json`. If so, it tries reading a "Html" property and take the value of that as a URI string, passing that URI to a `Self.GET` to invoke a fellow handler that can provide a byte stream of the HTML content.
 
-#### Starcounter and MVVM
+### Starcounter and MVVM
 (Raw material) JSON view models + HTML using middleware
