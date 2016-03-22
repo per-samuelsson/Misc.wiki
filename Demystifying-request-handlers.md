@@ -9,6 +9,7 @@
 * Multiple representations with middleware
 * JSON view models, HTML views
 * What's next?
+* Implementation details
 
 ### Background
 
@@ -282,3 +283,19 @@ Let's finally summarize this last section in a step-by-step to get the feeling o
 
 ### What's next?
 To get deeper into how Starcounter application development works, please head over to our [developer web site](http://starcounter.io/), where there are [guides](http://starcounter.io/guides/) for specific topics, [tutorials](http://starcounter.io/tutorials/) and a lot more!
+
+### Implementation details
+In the current implementation, MIME providers are only invoked on resources of type `Json`. In upcoming versions, we'll allow any customized `IResource` implementation to be able to trigger these.
+
+Furthermore, registering a MIME provider for the JSON format itself, like this:
+
+```
+void Main() {
+  Application.Current.Use(MimeProvider.For("application/json", (context, next) => {
+    // Do our thing ...
+    next();
+  }));
+}
+```
+
+will currently **not trigger**. This is due to a legacy, where Starcounter treat JSON as a first-class citizen and optimize some flows for that. This will also be changed in upcoming versions.
