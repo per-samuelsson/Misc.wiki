@@ -145,6 +145,8 @@ Let us expose the "author" resource in an additional web format: HTML. We'll kee
 To support multiple representations, two alternatives exist: *inline*, normally using the `Resource` class, or by using *middleware*.
 
 ### Multiple representations using the Resource class
+**NOTE**: *The Resource class is not yet part of any version, but instead a proposal we are considering. See the next chapter on how to support multiple representations using middleware*.
+ 
 The recommended pattern to define handlers that return multiple representations *inline* is by using the `Resource` class. At its core, it allows the developer to support a set of representations by mapping each MIME type to *providers*.
 
 ```cs
@@ -184,12 +186,12 @@ The `MimeProvider` class expose itself just like that.
 void Main() {
   var app = Application.Current;
 
-  app.Use(MimeProvider.Html((res) => {
-    var json = res as Json;
+  app.Use(MimeProvider.Html((context, next) => {
+    var json = context.Resource as Json;
     if (json != null) {
-      return Self.GET<byte[]>(json["Html"]);
+      context.Result = Self.GET<byte[]>(json["Html"]);
     }
-    return null;
+    next();
   });
 
   Handle.GET("/author", () => {
@@ -198,7 +200,7 @@ void Main() {
 }
 ```
 
-Middleware in the form of MIME providers accept as their input an `IResource` that has failed to represent itself in the requested type. The role of the middleware provider is to *extend* that resource by returning the requested representation.
+Middleware in the form of MIME providers accept as their input a *context* (`MimeProviderContext`) and a delegate that reference the next middleware in the chain. From the context, the `IResource` that has failed to represent itself in the requested type can be retrieived. The role of the middleware provider is to *extend* that resource by returning the requested representation.
 
 Hence, the semantics of middleware MIME providers are:
 
@@ -253,12 +255,14 @@ void Main() {
 The `HtmlFromJsonProvider` middleware comes as part of Starcounter and, based on previous sections, you can probably guess what it's about. It's little more than this code, wrapped up in a class:
 
 ```cs
-app.Use(MimeProvider.Html((res) => {
-  var json = res as Json;
+app.Use(MimeProvider.Html((context, next) => {
+  var json = context.Resource as Json;
   if (json != null) {
-    return Self.GET<byte[]>(json["Html"]);
+    context.Result = Self.GET<byte[]>(json["Html"]);
   }
-  return null;
+  
+  next();
+
 });
 ```
 
