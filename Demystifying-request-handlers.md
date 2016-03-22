@@ -289,7 +289,7 @@ In the current implementation, MIME providers are only invoked on resources of t
 
 Furthermore, registering a MIME provider for the JSON format itself, like this:
 
-```
+```cs
 void Main() {
   Application.Current.Use(MimeProvider.For("application/json", (context, next) => {
     // Do our thing ...
