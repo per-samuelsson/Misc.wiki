@@ -46,11 +46,11 @@ Console.WriteLine(json);
 //}
 ```
 
-Introducing code-behind
+#### Introducing code-behind
 With *code-behind*, you can **influence the generated code**. A code-behind file takes the name of the JSON file and adds to it a `.cs` extension:
 
 **Foo.json.cs**
-```
+```cs
 public partial class Foo : Json {
   public void Print() {
     Console.WriteLine("My name is: {0}.", this.Name);
@@ -60,7 +60,7 @@ public partial class Foo : Json {
 
 With that, you can now do this:
 
-```
+```cs
 var f = new Foo();
 f.Name = "Quz";
 f.Print();
