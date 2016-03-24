@@ -46,6 +46,10 @@ Console.WriteLine(json);
 //}
 ```
 
+Pay close attention to the structure of the ingoing JSON data and what was produced. Because there are *two JSON object nodes*, we generate *two classes*. The `Foo` class is considered the JSON *root class*, and `Bar` is the result of the object property with that name in the root class. 
+
+Understanding the above is fundamental to correctly understand *code-behind mapping* constructs.
+
 #### Introducing code-behind
 With *code-behind*, you can **influence the generated code**. A code-behind file takes the name of the JSON file and adds to it a `.cs` extension:
 
