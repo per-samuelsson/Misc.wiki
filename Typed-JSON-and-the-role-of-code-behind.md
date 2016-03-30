@@ -46,7 +46,7 @@ Console.WriteLine(json);
 //}
 ```
 
-Pay close attention to the structure of the ingoing JSON data and what was produced. Because there are *two JSON object nodes*, we generate *two classes*. The `Foo` class is considered the JSON *root class*, and `Bar` is the result of the object property with that name in the root class. 
+Pay close attention to the structure of the ingoing JSON data and what was produced. Because there are two JSON *object nodes*, we generate two *classes*. The `Foo` class is considered the JSON *root class*, and `Bar` is the result of the object property with that name in the root class. Every defined JSON object produce a corresponding C# class. 
 
 Understanding the above is fundamental to correctly understand *code-behind mapping* constructs.
 
@@ -71,3 +71,5 @@ f.Print();
 // Output:
 // My name is Quz.
 ```
+
+In the code-behind file, every defined class must map to a corresponding object construct in the JSON file.
