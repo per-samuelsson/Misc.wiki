@@ -8,3 +8,5 @@
 
 #### Branched objects / "changes"
 We can iterate them.
+* An API to see what branch a certain proxy reference? An object can exist in several branches (o/c).
+* Do we need a way to explicitly branch an object? Whats the use-case?
