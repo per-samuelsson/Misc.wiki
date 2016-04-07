@@ -17,3 +17,6 @@ We can iterate them.
 
 #### Branches and hooks
 * When do hooks invoke? In the branch I presume.
+
+#### Misc
+* What version are we targetting? DNX? pnext? 2.0?
