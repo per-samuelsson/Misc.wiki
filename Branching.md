@@ -13,6 +13,7 @@
 We can iterate them.
 * An API to see what branch a certain proxy reference? An object can exist in several branches (o/c).
 * Do we need a way to explicitly branch an object? Whats the use-case?
+* The way to filter - add branching "id" to every object, and do high-level filtering?
 
 #### Branches and hooks
 * When do hooks invoke? In the branch I presume.
