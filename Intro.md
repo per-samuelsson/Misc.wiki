@@ -12,7 +12,7 @@ public class Person {
 class Program {
   void Main() {
     Handle.GET("/persons/{0}", (string name) => {
-      var p = Db.SQL<Person>("SELECT p FROM Person p WHERE name = ?", name).First;
+      var p = Db.SQL<Person>("SELECT p FROM Person p WHERE Name = ?", name).First;
       if (p == null) {
         Db.Transact(() => {
           p = new Person();
