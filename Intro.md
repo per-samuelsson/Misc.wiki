@@ -32,8 +32,9 @@ class Program {
         });
       }
 
-      // Use utility to render a view model based on a model.
-      // This is convenient for samples and mockups.
+      // Used to render a view model based on a model,
+      // i.e. a database object in this case. We'll look at
+      // how view models can be explicitly defined later.
       var viewModel = new DynamicJsonModel(p);
       
       // Generate and return a read-only HTML view, based on
