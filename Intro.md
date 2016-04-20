@@ -48,3 +48,5 @@ class Program {
 Run that app, then open a browser at `localhost:8080/persons/per`:
 
 [Insert page]
+
+In just ~25 lines, you have created an application that read and insert data from/to the built-in database, respond to client requests and present a simple view of that data in a browser.
