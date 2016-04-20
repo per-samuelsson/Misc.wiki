@@ -2,7 +2,7 @@ Starcounter apps run on the server, hosted by Starcounter. They borrow the anato
 
 **Program.cs**
 
-```
+```cs
 [Database]
 public class Person {
   public string Name;
