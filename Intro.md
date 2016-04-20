@@ -15,12 +15,16 @@ public class Person {
 
 class Program {
   void Main() {
-    // Register a handler for requests with URI "persons/[something]"
+    
+    // With HANDLE.GET(...) you define the URI's supported by your app, and 
+    // the code that should run when invoked from a client, typically a browser.
     Handle.GET("/persons/{0}", (string name) => {
-      // Query the built in database
+      
+      // With Db.SQL(), you make queries for all classes tagged [Database]
       var p = Db.SQL<Person>("SELECT p FROM Person p WHERE Name = ?", name).First;
       if (p == null) {
-        // INSERT a new Person within a transaction
+        
+        // With Db.Transact() and standard language constructs, you insert/update data.
         Db.Transact(() => {
           p = new Person();
           p.Name = name;
@@ -40,8 +44,6 @@ class Program {
 }
 ```
 
-With `Db.SQL(...)`, you make SQL queries for all classes tagged `[Database]´. With `Db.Transact` and by using standard language constructs, you insert and update data. With `HANDLE.GET(...)` you define the URI's supported by your app, and the code that should run when invoked from a client, typically a browser. In this sample, we return a simple read-only view, generated at runtime.
-
-Run that app, open a browser at `localhost:8080/persons/per`:
+Run that app, then open a browser at `localhost:8080/persons/per`:
 
 [Insert page]
