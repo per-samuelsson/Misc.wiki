@@ -35,11 +35,11 @@ class Program {
       // Used to render a view model based on a model,
       // i.e. a database object in this case. We'll look at
       // how view models can be explicitly defined later.
-      var viewModel = new DynamicJsonModel(p);
+      var viewModel = new ViewModel(p);
       
       // Generate and return a read-only HTML view, based on
       // the public view model data 
-      return new ReadOnlyHtmlView(viewModel);
+      return Html.ReadOnlyView(viewModel);
     });
   }
 }
