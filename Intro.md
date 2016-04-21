@@ -115,7 +115,7 @@ Go back to "Person" app. Add a HTML file:
 <span>Name:</span>
 <input value="{{model.Name}}">
 <span>Address:</span>
-<span>{{model.Name}}</span>
+<span>{{model.Address}}</span>
 ```
 
 And change the code accordingly:
