@@ -1,4 +1,4 @@
-Starcounter apps run on the server, hosted by Starcounter. They borrow the anatomy of console applications. MVVM - the model, the view, the view model. The database is built-in and part of Starcounter. To use the web server, we need to use `Starcounter.WebServer`.
+Starcounter apps run on the server. They borrow the anatomy of console applications. MVVM - the model, the view, the view model. The database is built-in and part of Starcounter. Web server features are in `Starcounter.WebServer` because they can be replaced with other web frameworks of choice.
 
 **Program.cs**
 
@@ -32,13 +32,13 @@ class Program {
         });
       }
 
-      // Used to render a view model based on a model,
-      // i.e. a database object in this case. We'll look at
-      // how view models can be explicitly defined later.
+      // Used to render a view model based on a model. The
+      // model in this case is your database object. We'll
+      // look at how view models can be explicitly defined later.
       var viewModel = new ViewModel(p);
       
-      // Generate and return a read-only HTML view, based on
-      // the public view model data 
+      // Generate and return a simple read-only HTML view, based
+      // on the public view model data.
       return Html.ReadOnlyView(viewModel);
     });
   }
