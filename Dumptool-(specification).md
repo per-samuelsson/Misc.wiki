@@ -42,5 +42,93 @@ The dump produced, with schema first:
 Then initialize the new database with the schema and the data from the dump.
 
 ```cmd
-staradmin new db --dump=default.dump
+stardump new db --database=default --dump=default.dump
+```
+
+### Example migration 1: adding/removing a field/property
+You won't need the stardump tool. Just change your code and restart your application.
+
+### Example migration 2: adding/removing a class
+You won't need the stardump tool. Just change your code and restart your application.
+
+### Example migration 3: Renaming a field
+
+Code before.
+
+**Program.cs**
+```cs
+[Database] public class Person {
+  public string Name { get; set; }
+}
+
+class Program {
+  void Main() {
+    Db.Transact(() => new Person() { Name = "Per" });
+  }
+}
+```
+
+Do unload
+
+```cmd
+stardump unload -database=default -out=default.dump
+```
+
+The dump produced, with schema first:
+
+**default.dump**
+```txt
+{
+  schema : {
+    Person {
+      "Name" : string
+    }
+  },
+  data : {
+    123 : [ "Per" ]
+  }
+}
+```
+
+Edit the dump, rename the field in there:
+
+**default.dump (edited)**
+```txt
+{
+  schema : {
+    Person {
+      "FirstName" : string
+    }
+  },
+  data : {
+    123 : [ "Per" ]
+  }
+}
+```
+
+Then initialize the new database with the schema and the data from the dump.
+
+```cmd
+stardump new db --database=default --dump=default.dump
+```
+
+The recompile ...
+
+**Program.cs (refactored)**
+```cs
+[Database] public class Person {
+  public string FirstName { get; set; }
+}
+
+class Program {
+  void Main() {
+    Db.Transact(() => new Person() { Name = "Per" });
+  }
+}
+```
+
+... and start your application (with code refactorings corresponding to changes in the dump):
+
+```cmd
+star app.exe
 ```
