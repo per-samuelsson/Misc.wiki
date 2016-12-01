@@ -6,6 +6,10 @@
 * The **output** format must be **text**, editable in using a text editor.
 * The output must clearly **separate schema from data**.
 
+### Non-functional requirements
+1. Core functionality (at least of unload) should be in a library, not in the tool. The tool should parse the command-line and make any necessary settings on the API. The engine should not depend on the tool and neither rely on the console directly (rather on an abstracted sink or w/e to produce messages).
+  Use case: allow dumps from arbitrary applications.
+
 ### Unload
 1. Iterate all "tables". Tables here must be the "raw" format - not classes loaded into a certain host.
 2. For each table, iterate every tuple.
