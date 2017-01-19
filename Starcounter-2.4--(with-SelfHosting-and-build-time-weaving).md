@@ -74,7 +74,11 @@ namespace StandardConsoleApplication
     {
         static void Main(string[] args)
         {
-            var host = new AppHostBuilder().UseCurrentApplication().UseDatabase("default").Build();
+            var host = new AppHostBuilder()
+              .UseCurrentApplication()
+              .UseDatabase("default")
+              .Build();
+
             host.Run(() =>
             {
                 Console.WriteLine("Hello from host");
