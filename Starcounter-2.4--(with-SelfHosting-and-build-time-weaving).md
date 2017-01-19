@@ -1,7 +1,11 @@
 **NOTE:** Just some raw content we can later turn into real documentation.
 
-### Minimal application NOT using Starcounter Application project
-It's possible to get started from a standard project. This can be useful if you don't want to install the VS extension.
+## Getting started using a standard C# Console Application
+Although Starcounter provide a Visual Studio extension and some convenient-to-use project templates, it is possible to get started creating Starcounter applications using just a standard C# Console Application project. This can be useful if you don't want to install the VS extension.
+
+This article will show you how. It will also show you a new feature shipped in Starcounter 2.4: self-hosted apps.
+
+First, let's get started with the basics:
 
 1. Create a new **Console Application**.
 2. Add a reference to `%StarcounterBin%\Public Assemblies\Starcounter.dll`.
@@ -11,7 +15,8 @@ It's possible to get started from a standard project. This can be useful if you 
 <Import Project="$(StarcounterBin)\Starcounter.MsBuild.targets" />
 ```
 
-It should now be possible to run the application in the **shared code host** by doing `star \bin\Debyg\app.exe`. Try it with this code and check you get the expected results:
+### Running the application in the shared host
+Now modify the source of `Program.cs` to this:
 
 ```cs
 using Starcounter;
@@ -37,12 +42,23 @@ namespace StandardConsoleApplication
 }
 ```
 
-#### How to run the minimal application as a self-hosted app
-To run the same application in self-hosted mode, we need to prepare the project for that.
+Build your project. Then open a prompt and run this
 
-4. Change `Platform Target` to `x64`. Why? Because Starcounter only load in 64-bit processes. Failure to do this will result in a `BadImageFormatException` when the application is started.
-5. Add a reference to `%StarcounterBin%\Public Assemblies\Starcounter.Hosting.dll`.
-6. Change the applications code to the below:
+```
+staradmin kill all
+star [path\to\your\app.exe]
+```
+
+(Note: `staradmin kill all` is not required; it's there to illustrate it's possible to run without any further step).
+
+### Running the application in self-hosted mode
+*Self-hosting* was introduced in Starcounter 2.4. It allow applications to run in any arbitrary process ("host"), not exclusively in the Starcounter host ("sccode.exe") as was the case previously.
+
+To run independently, we must customize the project and the code further. After completing setting things up as was described above, we now need to do this.
+
+1. Change project `Platform Target` to **x64**. Visual Studio will still launch apps in 32-bit processes as default, while Starcounter run exclusively in 64-bit mode.
+2. Add a reference to `%StarcounterBin%\Public Assemblies\Starcounter.Hosting.dll`.
+3. Change the source of your app to the below:
 
 ```cs
 using Starcounter;
@@ -72,3 +88,12 @@ namespace StandardConsoleApplication
     }
 }
 ```
+
+Open a prompt and do this
+
+```
+staradmin kill all
+staradmin start server
+```
+
+After that it should be possible to run your standard Console Application project in it's own process. Try hitting F5 to do so.
