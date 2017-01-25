@@ -18,7 +18,7 @@ First, let's get started with the basics:
 ### Running the application in the shared host
 Now modify the source of `Program.cs` to this:
 
-```cs
+```csharp
 using Starcounter;
 using System;
 
@@ -60,7 +60,7 @@ To run independently, we must customize the project and the code further. After 
 2. Add a reference to `%StarcounterBin%\Public Assemblies\Starcounter.Hosting.dll`.
 3. Change the source of your app to the below:
 
-```cs
+```csharp
 using Starcounter;
 using Starcounter.Hosting;
 using System;
