@@ -49,6 +49,7 @@ namespace MyApp
 ## Unit testing sample application with xUnit
 Steps outlined are influenced by the [xUnit: Getting started](https://xunit.github.io/docs/getting-started-desktop.html).
 
+### Create and prepare the project
 1. Create a standard C# Class Library project (e.g "MyApp.Tests")
 2. Add the following references to it:
     1. MyApp (project reference)
@@ -58,3 +59,39 @@ Steps outlined are influenced by the [xUnit: Getting started](https://xunit.gith
     5. Starcounter.Hosting.dll
     6. Starcounter.Internal
 3. Tell [Test Explorer to run 64-bit](https://msdn.microsoft.com/en-us/library/ee782531.aspx): from VS menu, enable `Test | Test Settings | Default Processor Architecture | x64`.
+
+### Write test code
+Modify **Class1.cs** to this:
+
+```csharp
+using Starcounter;
+using Starcounter.Hosting;
+using Xunit;
+
+namespace MyApp.Tests
+{
+    public class Class1
+    {
+        [Fact]
+        public void TestCreatingFooAndFriends()
+        {
+            // Setup code
+            var host = new AppHostBuilder()
+                .UseDatabase("default")
+                .UseApplication(typeof(Foo).Assembly, EntrypointOptions.DontRun)
+                .Build();
+
+            host.Start();
+
+            // Test
+            Scheduling.ScheduleTask(() => {
+                Db.Transact(() =>
+                    Assert.True(new Foo().CreateFriends(15)));
+            });
+        }
+    }
+}
+```
+
+### Run the test
+Now build the project. Then, from Visual Studio menu `Test`, open the `Test Explorer` window. Highlight `MyApp.Tests.Class1.TestCreatingFooAndFriends` and choose `Run`. 
