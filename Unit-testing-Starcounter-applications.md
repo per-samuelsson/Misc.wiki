@@ -77,8 +77,8 @@ namespace MyApp.Tests
         {
             // Setup code
             var host = new AppHostBuilder()
-                .UseDatabase("default")
-                .UseApplication(typeof(Foo).Assembly, EntrypointOptions.DontRun)
+                .UseDefaultDatabase()
+                .UseApplication(typeof(Foo).Assembly)
                 .Build();
 
             host.Start();
@@ -88,6 +88,9 @@ namespace MyApp.Tests
                 Db.Transact(() =>
                     Assert.True(new Foo().CreateFriends(15)));
             });
+
+            // Teardown
+            host.Dispose();
         }
     }
 }
