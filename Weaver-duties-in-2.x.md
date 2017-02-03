@@ -45,6 +45,7 @@ those methods.
 * Rewrite the constructor call-tree (including all overloaded ones)
 * Extend each class to report to the host when first loaded (via static ctor)
 so the host can assign runtime variables (table ID, column indexes, etc).
+This support a lazy loading story, not violating how standard applications work.
 * Find any code that reference fields that have been transformed and rewrite
 that to invoke properties.
 * Emit CRUD calls to support data mapping
