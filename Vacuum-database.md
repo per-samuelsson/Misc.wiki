@@ -21,7 +21,7 @@ An application that aid developers that need to vacuum a database. The app can b
 
 For example, the application can support suggesting a set of tables and/or columns to drop based on *"all tables and columns that are not currently used by all loaded applications"*.
 
-In addition, the application can produce a *vacuum file*, created based on the given suggestions. I suggest the file contains just a set of `DROP [TABLE | COLUMN]` files.
+In addition, the application can produce a *vacuum file*, created based on the given suggestions. I suggest the file contains just a set of `DROP [TABLE | COLUMN]` statements.
 
 Finally, the application also support a switch that you can use so that when you start it, it will do the comparison to other running apps, and automatically invoke `DROP [TABLE | COLUMN]` on everything that is not referenced, e.g.
 
