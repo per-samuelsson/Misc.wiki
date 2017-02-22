@@ -10,7 +10,7 @@ A new process ("vacuumdaemon.exe") that delete data that has been advised to be 
 ### DROP TABLE and DROP COLUMN support
 MUST be part of Starcounter.
 
-Applications can now do `DROP [TABLE | COLUMN]'. When doing so, the vacuum background process will be instructed to delete all database from specified table or column. *Implementation detail: the database will not be deleted until the code host has been restarted*.
+Applications can now do `DROP [TABLE | COLUMN]`. When doing so, the vacuum background process will be instructed to delete all database from specified table or column. *Implementation detail: the database will not be deleted until the code host has been restarted*.
 
 Constraint: when asked to drop a table or column that is currently bound to a running app, the operation should fail with an error saying so.
 
@@ -21,6 +21,10 @@ An application that aid developers that need to vacuum a database. The app can b
 
 For example, the application can support suggesting a set of tables and/or columns to drop based on *"all tables and columns that are not currently used by all loaded applications"*.
 
-In addition, the application can produce a *vacuum file*, created based on the given suggestions. I suggest the file contains just a set of `DROP [TABLE | COLUMN]' files.
+In addition, the application can produce a *vacuum file*, created based on the given suggestions. I suggest the file contains just a set of `DROP [TABLE | COLUMN]` files.
 
-Finally, the application also support a switch that you can use so that when you start it, it will do the comparison to other running apps, and automatically invoke `DROP [TABLE | COLUMN]' on everything that is not referenced.
+Finally, the application also support a switch that you can use so that when you start it, it will do the comparison to other running apps, and automatically invoke `DROP [TABLE | COLUMN]` on everything that is not referenced, e.g.
+
+`
+star vacuum.exe --allTablesAndColumnsNotReferenced
+`
