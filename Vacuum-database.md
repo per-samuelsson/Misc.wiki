@@ -10,7 +10,9 @@ A new process ("vacuumdaemon.exe") that delete data that has been advised to be 
 ### DROP TABLE and DROP COLUMN support
 MUST be part of Starcounter.
 
-Applications can now do `DROP [TABLE | COLUMN]`. When doing so, the vacuum background process will be instructed to delete all database from specified table or column. *Implementation detail: the database will not be deleted until the code host has been restarted*.
+Applications can now do `DROP [TABLE | COLUMN]`. When doing so, the vacuum background process will be instructed to delete all data from specified table or column. *Implementation detail: the data will not be deleted until the code host has been restarted*.
+
+As soon as a table or column has been dropped, it is no longer accessible, even though the vacuum deamon has not yet deleted its data.
 
 Constraint: when asked to drop a table or column that is currently bound to a running app, the operation should fail with an error saying so.
 
