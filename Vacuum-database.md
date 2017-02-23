@@ -5,7 +5,9 @@ Proposal of new vacuum functionality in Starcounter.
 ### Vacuum background process
 MUST be part of Starcounter.
 
-A new process ("vacuumdaemon.exe") that delete data that has been advised to be deleted.
+A new process (e.g "scvacuumdaemon.exe") that delete data that has been advised to be deleted.
+
+One alternative is to run vacuum not as a standalone process but in a dedicated background thread in `scdata`.
 
 ### DROP TABLE and DROP COLUMN support
 MUST be part of Starcounter.
