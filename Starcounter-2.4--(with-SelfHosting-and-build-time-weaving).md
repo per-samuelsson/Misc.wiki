@@ -15,6 +15,12 @@ First, let's get started with the basics:
 <Import Project="$(StarcounterBin)\Starcounter.MsBuild.targets" />
 ```
 
+and a new property like
+
+```xml
+<StarcounterVersionCompatibility>2.4</StarcounterVersionCompatibility>
+```
+
 ### Running the application in the shared host
 Now modify the source of `Program.cs` to this:
 
