@@ -32,3 +32,6 @@ Finally, the application also support a switch that you can use so that when you
 `
 star vacuum.exe --allTablesAndColumnsNotReferenced
 `
+
+## Follow-up - what we got for 2.3.1
+https://github.com/per-samuelsson/Misc/wiki/Database-maintenance---trimming-the-size-of-your-database
