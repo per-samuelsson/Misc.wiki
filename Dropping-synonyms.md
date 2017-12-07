@@ -6,7 +6,7 @@ class Person {
   public Person Friend { get; set; }
 }
 
-class BestFriend {
+class BestFriend : Person {
   [SynonymousTo("Friend")]
   public BestFriend Besty { get; set; }
 }
