@@ -2,16 +2,18 @@ The raw material
 
 ## The very basics
 ```csharp
-class Person {
-  public Person Friend { get; set; }
+[Database] public class Person {
+  public string Name { get; set; }
+  public Person Friend;
 }
 
-class BestFriend : Person {
-  [SynonymousTo("Friend")]
-  public BestFriend Besty { get; set; }
+[Database] public class BestFriend : Person {
+  SynonymousTo("Friend")]
+  public BestFriend Besty;
 }
 ```
 
 When bound, we have metadata such as:
 
-> TODO
+> select * from Starcounter.Internal.Metadata.RawColumn c where c.Table.Name = 'bestfriend'
+
