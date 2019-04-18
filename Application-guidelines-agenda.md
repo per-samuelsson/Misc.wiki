@@ -14,9 +14,27 @@ To get there, we want to:
 
 # Decision points
 ## 1. Establish universal app development guidelines
-TBD.
+Areas that need consideration:
+1. Technical
+    * `Starcounter.Startup` / DI approach. If we want it - move to platform.
+    * Routing or not? Declarative on view-models or explicit handlers. If we want it - move to platform.
+    * Authorization? (Messy right now, plus I don't like it on that app-level) If we want it - can we make it an app?
+    * `DbLinq` or `Db.SQL`
+    * Current common middleware
+    * Validation
+    * Internalization
+2. Structural
+    * Triplets. Far away from that.
+3. Data modeling
+    * Ugliness with separate projects because of weaver.
+4. App Architecture
+5. Testing of Apps
+6. CSS / JS inlcude
+7. UI / Design (uniform 2)
+
+
 ## 2. Define mission statements for prefab apps
-Out prefab apps
+Our prefab apps
 1. `MUST` *be _usable_ for real*. That is, they should provide a concrete value in real-world solutions.
 2. `SHOULD` *not use anything but the platform*, unless they are adapter apps and reference the adapted bits. We want no references to additional libraries, such as authentication, startup or whatever.
 3. `SHOULD` *be an integral part* of virtually every customer app suite.
