@@ -31,7 +31,8 @@ Areas that need consideration:
 5. Testing of Apps
 6. CSS / JS inlcude
 7. UI / Design (uniform 2)
-
+8. Documentation
+    * When we document a prefab, like SignIn, what about having as a rule that you can't mention other apps? We're pushing for that apps should be self-contained. Having documentation *of* the app illustrating how to integrate it with another *specific* app is not convincing.
 
 ## 2. Define mission statements for prefab apps
 Our prefab apps
