@@ -46,4 +46,10 @@ Our prefab apps
 * Contacts-like app (People)
 * User-admin
 * Some merge of the above?
-* More? Adapter apps?
+* Adapter apps
+* GDPR
+* Communicator
+* Images
+* Search
+* Timeline
+* WebContent
