@@ -42,13 +42,13 @@ namespace VolatileHeap
 
 It's made up of a collection of `Person` instances and uses [LINQ](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/linq/) to query it.
 
-You can create one yourself by using
+You can create the application yourself:
 
 ```
 dotnet new console
 ```
 
-and replacing the content of `Program.cs` with the above.
+Then replace the content of `Program.cs` with the above.
 
 Now run it.
 
@@ -71,7 +71,7 @@ Yes, of course, the same:
 
 > Jane
 
-That's because the _heap_, where those instances of `Person` are stored, is not persistent.
+That's because the _heap_, where those instances of `Person` are stored, is not persistent. It's _volatile_.
 
 ## Enter Starcounter
 At Starcounter, we sometimes think of the Starcounter database as a _durable heap_. Let's watch it happen.
@@ -85,4 +85,67 @@ dotnet add package Starcounter.Database
 Then change `Program.cs` into this:
 
 ```cs
+namespace DurableHeap
+{
+    using System;
+    using System.Linq;
+    using Microsoft.Extensions.DependencyInjection;
+    using Starcounter.Database;
+
+    [Database]
+    public abstract class Person
+    {
+        public abstract string Name { get; set; }
+    }
+
+    public class Program
+    {
+        public static void Main()
+        {
+            using var services = new ServiceCollection()
+                .AddStarcounter("Database=./DurableHeap")
+                .BuildServiceProvider();
+
+            var dbservices = services.GetRequiredService<IDbServices>();
+
+            var name = dbservices.Transact(db =>
+            {
+                var p = db.Sql<Person>("SELECT p FROM Person p WHERE Name = ?", "Jane").FirstOrDefault();
+
+                if (p == null)
+                {
+                    p = db.Insert<Person>();
+                    p.Name = "Jane";
+                }
+
+                return p.Name;
+            });
+
+            Console.WriteLine(name);
+        }
+    }
+}
 ```
+
+A few changes indeed, but you probably still see the gist of it. We'll clarify them in a bit, but first lets see it in action.
+
+```
+dotnet run
+```
+
+Again:
+
+> Creating Jane
+
+> Jane
+
+Right?
+
+But then run _this_ application a second time:
+
+> Jane
+
+Because this time, "the heap was durable".
+
+## Summary
+By replacing `new Person()` with `db.Insert<Person>` and put it in the context of a transaction, you've told Starcounter that this data is something you want to keep, even when your application terminate. Not only is it _durable_, access to data is also _atomic_, _consistent_ and _isolated_, confirming to well-known [ACID] behavior.
