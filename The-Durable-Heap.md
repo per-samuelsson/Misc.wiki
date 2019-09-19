@@ -98,9 +98,9 @@ namespace DurableHeap
         public abstract string Name { get; set; }
     }
 
-    public class Program
+    class Program
     {
-        public static void Main()
+        static void Main()
         {
             using var services = new ServiceCollection()
                 .AddStarcounter("Database=./DurableHeap")
@@ -110,7 +110,8 @@ namespace DurableHeap
 
             var name = dbservices.Transact(db =>
             {
-                var p = db.Sql<Person>("SELECT p FROM Person p WHERE Name = ?", "Jane").FirstOrDefault();
+                var p = db.Sql<Person>(
+                         "SELECT p FROM Person p WHERE Name = ?", "Jane").FirstOrDefault();
 
                 if (p == null)
                 {
@@ -148,4 +149,4 @@ But then run _this_ application a second time:
 Because this time, "the heap was durable".
 
 ## Summary
-By replacing `new Person()` with `db.Insert<Person>` and put it in the context of a transaction, you've told Starcounter that this data is something you want to keep, even when your application terminate. Not only is it _durable_, access to data is also _atomic_, _consistent_ and _isolated_, confirming to well-known [ACID] behavior.
+By replacing `new Person()` with `db.Insert<Person>` and put it in the scope of a _transaction_, you've told Starcounter that this data is something you want to keep, even when your application terminate. Not only is it _durable_, access to data is also _atomic_, _consistent_ and _isolated_, confirming to well-known [ACID](https://en.wikipedia.org/wiki/ACID) behavior.
