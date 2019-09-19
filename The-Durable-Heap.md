@@ -111,7 +111,8 @@ namespace DurableHeap
             var name = dbservices.Transact(db =>
             {
                 var p = db.Sql<Person>(
-                         "SELECT p FROM Person p WHERE Name = ?", "Jane").FirstOrDefault();
+                    "SELECT p FROM Person p WHERE Name = ?", "Jane"
+                ).FirstOrDefault();
 
                 if (p == null)
                 {
